@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taskly — To-Do List</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="header">
+        <div class="header-top">
+          <div class="logo-dot"></div>
+          <h1>Taskly</h1>
+        </div>
+        <p class="subtitle">Stay focused. Get things done.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-num pink" id="total-count">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num yellow" id="pending-count">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num green" id="done-count">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Add a new task…"
+            maxlength="100"
+          />
+        </div>
+        <button class="add-btn" onclick="addTask()">+ Add</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">
+          All
+        </button>
+        <button class="filter-btn" onclick="setFilter('active', this)">
+          Active
+        </button>
+        <button class="filter-btn" onclick="setFilter('done', this)">
+          Completed
+        </button>
+      </div>
+
+      <div class="task-list" id="task-list"></div>
+
+      <div class="bottom-bar">
+        <span class="left-count" id="left-count"></span>
+        <button class="clear-btn" onclick="clearCompleted()">
+          Clear completed
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
